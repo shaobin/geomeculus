@@ -37,7 +37,7 @@ struct func_desc
 };
 
 #define CONSTANT_FUNC(name, value)                                                   \
-static void* const_##name()                                                           \
+static void* const_##name(void* func)                                                \
 {                                                                                    \
     return expr_create_scalar_node_with_f64(value);                                  \
 }
@@ -169,7 +169,7 @@ DOUBLE_ARG_SCALAR_FUNC(boys)
 
 TRIPLE_ARG_SCALAR_FUNC(fma)
 
-static void* func_null()
+static void* func_null(void* func)
 {
     return NULL;
 }
